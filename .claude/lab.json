@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "cloud": "aws",
+  "name": "aws-lab",
+  "repo": "nbarbosa98/aws-lab",
+  "region": "eu-west-1",
+  "regionCode": "euw1",
+  "requiredTags": ["team", "env", "phase", "owner", "managed-by"],
+  "terraform": {
+    "requiredVersion": "~> 1.17",
+    "stacksDir": "terraform/stacks",
+    "modulesDir": "terraform/modules",
+    "bootstrapDir": "terraform/bootstrap"
+  },
+  "ci": {
+    "plan": "terraform-ci.yml",
+    "apply": "terraform-apply.yml",
+    "destroy": "terraform-destroy.yml",
+    "drift": "drift-detection.yml",
+    "approvalEnvironment": "lab"
+  },
+  "sandbox": { "name": "env=sandbox" },
+  "budget": { "amount": 50, "currency": "USD" },
+  "setup": {
+    "profile": "awslab",
+    "identityCenterRegion": "eu-west-1",
+    "regions": ["eu-west-1"],
+    "platforms": [
+      {
+        "platform": "aws_resources",
+        "mode": "write",
+        "resourceTypes": [
+          "AWS::DynamoDB::Table",
+          "AWS::EC2::SecurityGroup",
+          "AWS::Logs::LogGroup",
+          "AWS::S3::Bucket",
+          "AWS::SNS::Topic",
+          "AWS::SQS::Queue",
+          "AWS::SSM::Parameter"
+        ]
+      },
+      { "platform": "aws_stacks", "mode": "read" },
+      { "platform": "aws_security", "mode": "read" },
+      { "platform": "aws_cost", "mode": "read" },
+      { "platform": "aws_org", "mode": "read" },
+      { "platform": "aws_identity", "mode": "read" }
+    ]
+  }
+}
