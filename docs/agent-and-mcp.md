@@ -8,6 +8,9 @@ prototypes in the sandbox.
 
 ## Setup (once per machine)
 
+The full order, from cloud prerequisites to the first build, with a done-when check per step:
+[lab readiness checklist](https://github.com/nbarbosa98/claude-ecosystem/blob/main/docs/general/lab-readiness.md).
+
 You need: Claude Code, Node.js 22, Terraform `1.17.x`, AWS CLI v2, `gh`, a browser and an OS
 secret store (macOS Keychain, Windows, or `secret-tool` on Linux). Run it on your own machine,
 not in a cloud container: approvals and Identity Center sign-ins open in your browser.
@@ -23,8 +26,11 @@ Finish [setup.md](setup.md) first (Organization, Identity Center, lab account).
 4. **Run `/aws-setup`.** It reads the preset in [`.claude/lab.json`](../.claude/lab.json) and asks
    only for your Identity Center user name, the accounts (the lab account; add the management
    account if you want Organizations and Identity Center reads), break-glass permission sets to
-   protect, and the guardrail choice for writes: attach an SCP for Regions, monitoring and
-   alerting (recommended) or opt out. Approve on the local page.
+   protect, and the guardrail choice for writes. Choose **opt-out** for this lab: `attach` puts
+   an SCP on the organization root that denies CloudTrail and Config changes to every principal
+   in member accounts, the Terraform apply role included, so `04-operations` could not be
+   applied. Claude's execution roles keep their own region and monitoring denies either way.
+   Approve on the local page.
 5. **Check:** run stage 1 of the [smoke test](agent-smoke-test.md).
 
 The preset (change any of it at the question in step 4):
